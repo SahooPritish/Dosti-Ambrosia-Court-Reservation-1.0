@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dosti Ambrosia Court Reservation</title>
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTAiIHN0cm9rZT0iI0EzRTYzNSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTIgMTJIMjJNMTIgMlYyMiIgc3Ryb2tlPSIjQTNFNjM1IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=">
+    
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- TAILWIND -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1B4332',
+                        accent: '#A3E635',
+                        charcoal: '#0F172A',
+                        slate: '#1E293B',
+                        warning: '#F59E0B',
+                        "warning-bg": '#FFFBEB',
+                        success: '#22C55E',
+                        "success-bg": '#F0FDF4',
+                        error: '#EF4444',
+                        pending: '#F97316',
+                        cancelled: '#94A3B8'
+                    },
+                    fontFamily: {
+                        outfit: ['Outfit', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root { --font-display: 'Outfit', sans-serif; --font-body: 'Inter', sans-serif; }
+        body { font-family: var(--font-body); background-color: #F0F4F8; transition: background-color 0.3s; }
+        .dark body { background-color: #0B1120; }
+        h1, h2, h3, .font-display { font-family: var(--font-display); }
+
+        .court-texture {
+            background-image: repeating-linear-gradient(
+                90deg,
+                rgba(255,255,255,0.05) 0px,
+                rgba(255,255,255,0.05) 1px,
+                transparent 1px, transparent 60px
+            ),
+            repeating-linear-gradient(
+                0deg,
+                rgba(255,255,255,0.05) 0px,
+                rgba(255,255,255,0.05) 1px,
+                transparent 1px, transparent 60px
+            );
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* ═══════════════════════════════════════════
+           TAB BAR — COMPLETE REWRITE v4.3
+           Hard-coded colours. No variables for tab text.
+        ═══════════════════════════════════════════ */
+
+        #main-tab-bar {
+          display: flex;
+          flex-direction: row;
+          width: 100%;
+          background-color: #FFFFFF;
+          border-bottom: 2px solid #E2E8F0;
+          position: sticky;
+          top: 64px;
+          z-index: 100;
+          overflow-x: auto;
+          overflow-y: hidden;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+          -ms-overflow-style: none;
+        }
+
+        #main-tab-bar::-webkit-scrollbar {
+          display: none;
+        }
+
+        .tab-btn {
+          flex: 1 1 0;
+          min-width: 60px;
+          height: 48px;
+          padding: 0 12px;
+          background: transparent;
+          border: none;
+          border-bottom: 3px solid transparent;
+          cursor: pointer;
+          font-family: 'Inter', -apple-system, sans-serif;
+          font-size: 14px;
+          font-weight: 500;
+          color: #374151;
+          white-space: nowrap;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: color 150ms ease, border-color 150ms ease,
+                      background 150ms ease;
+          -webkit-tap-highlight-color: transparent;
+          outline: none;
+        }
+
+        .tab-btn:hover {
+          color: #1B4332;
+          background-color: rgba(27, 67, 50, 0.04);
+        }
+
+        .tab-btn.tab-active {
+          color: #1B4332 !important;
+          font-weight: 600 !important;
+          border-bottom: 3px solid #A3E635 !important;
+          background: transparent;
+        }
+
+        /* DARK MODE TAB BAR */
+        .dark #main-tab-bar {
+          background-color: #1E293B !important;
+          border-bottom: 2px solid #334155 !important;
+        }
+
+        .dark .tab-btn {
+          color: #CBD5E1 !important;
+        }
+
+        .dark .tab-btn:hover {
+          color: #A3E635 !important;
+          background-color: rgba(163, 230, 53, 0.06) !important;
+        }
+
+        .dark .tab-btn.tab-active {
+          color: #A3E635 !important;
+          border-bottom: 3px solid #A3E635 !important;
+          font-weight: 600 !important;
+        }
+
+        /* TAB PANELS */
+        .tab-panel {
+          display: block;
+          width: 100%;
+        }
+
+        .tab-panel-hidden {
+          display: none !important;
+        }
+
+        /* MOBILE — 480px */
+        @media (max-width: 480px) {
+          #main-tab-bar {
+            top: 56px;
+          }
+          .tab-btn {
+            font-size: 13px;
+            height: 44px;
+            padding: 0 8px;
+            min-width: 50px;
+          }
+          .tab-btn.tab-active {
+            border-bottom-width: 3px !important;
+          }
+        }
+        /* ═══ END TAB BAR CSS ═══ */
+
+        .btn-primary { 
+            @apply bg-primary text-white font-semibold py-3 px-6 rounded-[10px] transition-all active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed hover:bg-[#14532D] hover:shadow-lg; 
+            height: 52px;
+            font-size: 15px;
+            letter-spacing: 0.02em;
+        }
+        .btn-outline { 
+            @apply border border-primary text-primary font-semibold py-3 px-6 rounded-[10px] transition-all active:scale-[0.98] hover:bg-primary hover:text-white; 
+            height: 52px;
+        }
+        
+        .input-box { 
+            @apply rounded-[10px] px-4 py-3 outline-none transition-all w-full text-[15px]; 
+            background-color: #FAFAFA;
+            color: #111827;
+            border: 1.5px solid #E2E8F0; 
+            font-family: var(--font-body); 
+            height: 48px;
+        }
+        .dark .input-box { 
+            background-color: #0F172A;
+            color: #E2E8F0;
+            border-color: #334155; 
+        }
+        .input-box:focus { border-color: #1B4332; box-shadow: 0 0 0 3px rgba(27,67,50,0.12); }
+        
+        .card { 
+            @apply bg-white rounded-[14px] shadow-sm border p-6;
+            border-color: rgba(0,0,0,0.06);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.04);
+            overflow: hidden;
+        }
+        .dark .card { 
+            @apply bg-slate-800;
+            border-color: rgba(255,255,255,0.06);
+        }
+
+        .label-style { 
+            @apply block text-[12px] font-medium text-slate-500 dark:text-slate-400 mb-1.5 uppercase; 
+            font-family: var(--font-body); 
+            letter-spacing: 0.05em;
+        }
+
+        /* SPORT SELECTOR REFRESH */
+        .sport-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .sport-card { 
+            @apply flex flex-col items-center justify-center p-5 rounded-[12px] bg-white transition-all cursor-pointer select-none min-h-[88px]; 
+            border: 2px solid #E2E8F0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .dark .sport-card { 
+            @apply bg-slate-800;
+            border-color: #334155; 
+        }
+        .sport-card span {
+            @apply font-semibold text-[15px] text-slate-600;
+        }
+        .dark .sport-card span {
+            @apply text-slate-400;
+        }
+        
+        .sport-card:hover {
+            border-color: #1B4332;
+            background-color: #F8FAF9;
+        }
+        .dark .sport-card:hover {
+            background-color: #1a2f20;
+        }
+
+        .sport-card-selected { 
+            @apply bg-[#F0FDF4] shadow-[0_0_0_4px_rgba(27,67,50,0.12)]; 
+            border: 2px solid #1B4332 !important; 
+        }
+        .dark .sport-card-selected { 
+            @apply bg-[#14532D]; 
+            border-color: #1B4332 !important; 
+        }
+        .sport-card-selected span {
+            @apply font-bold text-[#1B4332];
+        }
+        .dark .sport-card-selected span {
+            @apply text-accent;
+        }
+
+        .sport-card:active {
+            transform: scale(0.97);
+        }
+
+        @media (max-width: 480px) {
+            .sport-card { min-h: 72px; padding: 16px 12px; }
+        }
+
+        /* COST CALCULATOR REFRESH */
+        .cost-card {
+            @apply bg-[#F8FFF8] border border-[#BBF7D0] rounded-[10px] p-5 space-y-4;
+        }
+        .dark .cost-card {
+            @apply bg-[#0F2417] border-[#14532D];
+        }
+
+        /* ACCORDION for SOP */
+        .accordion-item { border-bottom: 1px solid #E2E8F0; }
+        .dark .accordion-item { border-color: #334155; }
+        .accordion-header { 
+            @apply w-full flex justify-between items-center px-6 py-4 cursor-pointer hover:bg-primary/5 transition-all outline-none; 
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 14px;
+            color: #1B4332;
+        }
+        .dark .accordion-header { color: #A3E635; }
+        .accordion-content { 
+            max-height: 0; 
+            overflow: hidden; 
+            transition: max-height 300ms ease, padding 300ms ease; 
+            padding: 0 24px;
+        }
+        .accordion-item.active .accordion-content { 
+            max-height: 800px; 
+            padding: 16px 24px; 
+        }
+        .accordion-item.active .chevron { transform: rotate(180deg); }
+        .chevron { transition: transform 0.3s; }
+
+        @keyframes toast-in { from { transform: translateX(110%); } to { transform: translateX(0); } }
+        .toast { 
+            animation: toast-in 0.25s ease-out; 
+            @apply fixed top-4 right-4 z-[300] w-full max-w-[320px] bg-white dark:bg-slate-800 rounded-[10px] shadow-xl p-4 border-l-4 pointer-events-auto transition-opacity duration-500;
+        }
+
+        .animate-enter { animation: enter 0.3s ease-out; }
+        @keyframes enter { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] dark:bg-[#0F172A] text-[#0F172A] dark:text-[#E2E8F0] min-h-screen">
+
+    <!-- TOASTS -->
+    <div id="toast-container" class="fixed top-20 right-6 z-[100] flex flex-col gap-3 max-w-xs pointer-events-none"></div>
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-[200] bg-primary text-white h-[56px] md:h-[64px] flex items-center shadow-lg">
+        <div class="max-w-[960px] w-full mx-auto px-4 md:px-6 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-accent">
+                    <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16M2 12h20M2 8h20M2 16h20"/>
+                </svg>
+                <div class="flex flex-col">
+                    <h1 class="text-[15px] md:text-[18px] font-bold leading-none tracking-tight text-white hidden sm:block">Dosti Ambrosia Court Reservation</h1>
+                    <h1 class="text-[15px] font-bold leading-none tracking-tight text-white sm:hidden">Court Reservation</h1>
+                </div>
+            </div>
+            <button onclick="ui.toggleDark()" class="p-2 hover:bg-white/10 rounded-full transition-all text-white">
+                <svg id="sun-icon" class="w-[22px] h-[22px] hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                <svg id="moon-icon" class="w-[22px] h-[22px] block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- ═══ TAB BAR ═══ -->
+    <nav id="main-tab-bar" role="tablist" aria-label="Main navigation">
+      <button
+        id="tab-btn-book"
+        class="tab-btn tab-active"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-book"
+        data-panel="book"
+        type="button">
+        Book
+      </button>
+      <button
+        id="tab-btn-mybookings"
+        class="tab-btn"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-mybookings"
+        data-panel="mybookings"
+        type="button">
+        My Bookings
+      </button>
+      <button
+        id="tab-btn-schedule"
+        class="tab-btn"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-schedule"
+        data-panel="schedule"
+        type="button">
+        Schedule
+      </button>
+      <button
+        id="tab-btn-admin"
+        class="tab-btn"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-admin"
+        data-panel="admin"
+        type="button">
+        Admin
+      </button>
+      <button
+        id="tab-btn-rules"
+        class="tab-btn"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-rules"
+        data-panel="rules"
+        type="button">
+        Rules
+      </button>
+    </nav>
+    <!-- ═══ END TAB BAR ═══ -->
+
+    <main class="max-w-[960px] mx-auto p-4 md:p-6 mb-20">
+        <div id="panel-book" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-book"></div>
+        <div id="panel-mybookings" class="tab-panel tab-panel-hidden" role="tabpanel" aria-labelledby="tab-btn-mybookings"></div>
+        <div id="panel-schedule" class="tab-panel tab-panel-hidden" role="tabpanel" aria-labelledby="tab-btn-schedule"></div>
+        <div id="panel-admin" class="tab-panel tab-panel-hidden" role="tabpanel" aria-labelledby="tab-btn-admin"></div>
+        <div id="panel-rules" class="tab-panel tab-panel-hidden" role="tabpanel" aria-labelledby="tab-btn-rules"></div>
+    </main>
+
+    <script>
+        // --- DATA LAYER ---
+        let allBookings = []; // Using allBookings for logic as requested
+        let bookings = allBookings; // Keep alias for existing code compatibility
+        window.currentTab = 'book';
+        let isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        let bookingResult = null; 
+
+        const ADMIN_PIN = '9876';
+
+        // --- CONSTANTS & HELPERS v4.5 ---
+        const SESSIONS = {
+          weekday: [
+            { start: '07:00', end: '09:00' },
+            { start: '18:00', end: '22:00' }
+          ],
+          weekend: [
+            { start: '07:00', end: '13:00' },
+            { start: '17:00', end: '23:00' }
+          ]
+        };
+
+        function getDayType(dateStr) {
+          var d = new Date(dateStr + 'T00:00:00');
+          var day = d.getDay(); // 0=Sun, 6=Sat
+          return (day === 0 || day === 6) ? 'weekend' : 'weekday';
+        }
+
+        function getSessions(dateStr) {
+          return SESSIONS[getDayType(dateStr)];
+        }
+
+        function timeToMinutes(t) {
+            if (!t) return 0;
+            var parts = t.split(':');
+            return parseInt(parts[0]) * 60 + parseInt(parts[1]);
+        }
+
+        function minutesToTime(m) {
+            var h = Math.floor(m / 60);
+            var min = m % 60;
+            return ('0'+h).slice(-2) + ':' + ('0'+min).slice(-2);
+        }
+
+        function formatTime12h(t) {
+            if (!t) return '';
+            var parts = t.split(':');
+            var h = parseInt(parts[0]);
+            var min = parts[1];
+            var ampm = h >= 12 ? 'PM' : 'AM';
+            h = h % 12 || 12;
+            return h + ':' + min + ' ' + ampm;
+        }
+
+        // Aliases for transition
+        const formatTime12 = formatTime12h;
+        const toMinutes = timeToMinutes;
+        const fromMinutes = minutesToTime;
+
+        function doesOverlapExistingBooking(dateStr, startMin, endMin, excludeId) {
+            return allBookings.some(function(b) {
+                if (b.id === excludeId) return false;
+                if (b.date !== dateStr) return false;
+                if (b.status === 'Cancelled') return false;
+
+                var bStart = timeToMinutes(b.startTime24 || b.start);
+                var bEnd   = timeToMinutes(b.endTime24 || b.end);
+
+                return startMin < bEnd && endMin > bStart;
+            });
+        }
+
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const div = document.createElement('div');
+            const colors = {
+                success: 'border-l-4 border-success bg-white dark:bg-slate-800 text-slate-800 dark:text-white',
+                warning: 'border-l-4 border-warning bg-warning-bg text-slate-800',
+                error: 'border-l-4 border-error bg-red-50 text-error'
+            };
+            div.className = `toast p-4 shadow-xl rounded-r-lg font-medium text-sm pointer-events-auto flex items-center justify-between mb-2 ${colors[type]}`;
+            div.innerHTML = `<span>${type === 'warning' ? '⚠️ ' : type === 'success' ? '✅ ' : '❌ '}${msg}</span>`;
+            container.appendChild(div);
+            setTimeout(() => { div.style.opacity = '0'; setTimeout(() => div.remove(), 500); }, 5000);
+        }
+
+        // --- BUSINESS LOGIC ---
+        const logic = {
+            calculateCost(f) {
+                if (!f.start || !f.end) return { court: 0, paddles: 0, total: 0 };
+                const dur = toMinutes(f.end) - toMinutes(f.start);
+                const rate = f.guest ? 200 : 100;
+                const court = (dur / 30) * rate;
+                const paddles = f.sport === 'Pickleball' ? (f.paddles * 25) : 0;
+                return { court, paddles, total: court + paddles };
+            },
+
+            checkConflict(newB) {
+                const s = toMinutes(newB.start);
+                const e = toMinutes(newB.end);
+                
+                const flatConflict = bookings.some(b => {
+                    if (b.status === 'Cancelled' || b.date !== newB.date || b.flat !== newB.flat) return false;
+                    const bS = toMinutes(b.start);
+                    const bE = toMinutes(b.end);
+                    const gapBefore = s - bE;
+                    const gapAfter = bS - e;
+                    return (gapBefore >= 0 && gapBefore < 60) || (gapAfter >= 0 && gapAfter < 60);
+                });
+                if (flatConflict) return "Rule violation: 1-hour gap mandatory for same flat.";
+
+                const overlap = bookings.some(b => {
+                    if (b.status === 'Cancelled' || b.date !== newB.date || b.sport !== newB.sport) return false;
+                    const bS = toMinutes(b.start);
+                    const bE = toMinutes(b.end);
+                    return (s < bE && e > bS);
+                });
+                if (overlap) return "Conflict: This slot is already taken.";
+
+                return null;
+            }
+        };
+
+        // --- UI HANDLERS ---
+        const ui = {
+            activeSport: 'Badminton',
+            isGuest: false,
+            paddles: 0,
+
+            toggleDark() {
+                isDarkMode = !isDarkMode;
+                document.documentElement.classList.toggle('dark', isDarkMode);
+            },
+
+            render() {
+                // Populate all panels
+                const panels = {
+                    book: document.getElementById('panel-book'),
+                    mybookings: document.getElementById('panel-mybookings'),
+                    schedule: document.getElementById('panel-schedule'),
+                    admin: document.getElementById('panel-admin'),
+                    rules: document.getElementById('panel-rules')
+                };
+
+                if (bookingResult) {
+                    panels.book.innerHTML = this.views.confirmation(bookingResult);
+                } else {
+                    panels.book.innerHTML = this.views.book();
+                }
+
+                panels.mybookings.innerHTML = this.views.myBookings();
+                panels.schedule.innerHTML = this.views.schedule();
+                panels.rules.innerHTML = this.views.rules();
+                
+                // Admin panel is special - login vs dashboard
+                panels.admin.innerHTML = `
+                    <div id="admin-pin-screen" style="display: ${window.adminLoggedIn ? 'none' : 'block'}">
+                        ${this.views.login()}
+                    </div>
+                    <div id="admin-dashboard" style="display: ${window.adminLoggedIn ? 'block' : 'none'}">
+                        ${this.views.admin()}
+                    </div>
+                `;
+
+                this.initBookForm();
+            },
+
+            initBookForm() {
+                const dateInp = document.getElementById('f-date');
+                if (dateInp) {
+                    const today = new Date().toISOString().split('T')[0];
+                    dateInp.min = today;
+                    if (!dateInp.value) dateInp.value = today;
+                }
+            },
+
+            setSport(s) {
+                this.activeSport = s;
+                this.paddles = 0;
+                
+                // Clear time selections on sport change
+                const startEl = document.getElementById('f-start');
+                const endEl = document.getElementById('f-end');
+                if (startEl) startEl.value = "";
+                if (endEl) {
+                    endEl.value = "";
+                    endEl.disabled = true;
+                }
+                
+                this.updateCost();
+                this.render(); // Re-render to update classes and visibility
+            },
+
+            setGuest(v) {
+                this.isGuest = v;
+                const gY = document.getElementById('g-yes');
+                const gN = document.getElementById('g-no');
+                if (gY) gY.className = v ? 'px-4 py-1.5 rounded bg-primary text-white text-[10px] font-black uppercase' : 'px-4 py-1.5 rounded bg-transparent text-slate-400 text-[10px] font-black uppercase border border-slate-200';
+                if (gN) gN.className = !v ? 'px-4 py-1.5 rounded bg-primary text-white text-[10px] font-black uppercase' : 'px-4 py-1.5 rounded bg-transparent text-slate-400 text-[10px] font-black uppercase border border-slate-200';
+                this.updateCost();
+            },
+
+            modPaddle(v) {
+                this.paddles = Math.max(0, Math.min(4, this.paddles + v));
+                const pc = document.getElementById('p-count');
+                if (pc) pc.innerText = this.paddles;
+                this.updateCost();
+            },
+
+            updateTimeSlots() {
+                const dateEl = document.getElementById('f-date');
+                if (!dateEl) return;
+                const date = dateEl.value;
+                const sessions = getSessions(date);
+                const startEl = document.getElementById('f-start');
+                const endEl = document.getElementById('f-end');
+                const durLabel = document.getElementById('dur-label');
+                
+                if (!startEl) return;
+
+                startEl.innerHTML = '<option value="">Select Start Time</option>';
+                sessions.forEach(sess => {
+                    let current = toMinutes(sess.start);
+                    let end = toMinutes(sess.end);
+
+                    while (current <= end - 30) {
+                        const t = fromMinutes(current);
+                        const isTaken = allBookings.some(b => 
+                            b.date === date && 
+                            b.status !== 'Cancelled' && 
+                            current >= toMinutes(b.startTime24 || b.start) && 
+                            current < toMinutes(b.endTime24 || b.end)
+                        );
+                        const label = isTaken ? `${formatTime12h(t)} (Taken)` : formatTime12h(t);
+                        const option = document.createElement('option');
+                        option.value = t;
+                        option.textContent = label;
+                        if (isTaken) option.disabled = true;
+                        startEl.appendChild(option);
+                        current += 30;
+                    }
+                });
+                
+                if (endEl) {
+                    endEl.innerHTML = '<option value="">Select end time</option>';
+                    endEl.disabled = true;
+                }
+                if (durLabel) durLabel.innerText = '';
+                this.updateCost();
+            },
+
+            updateEndSlots() {
+                const startEl = document.getElementById('f-start');
+                const endEl = document.getElementById('f-end');
+                const dateEl = document.getElementById('f-date');
+                if (!startEl || !endEl || !dateEl) return;
+
+                const start = startEl.value;
+                if (!start) {
+                    endEl.innerHTML = '<option value="">Select end time</option>';
+                    endEl.disabled = true;
+                    this.updateCost();
+                    return;
+                }
+
+                const date = dateEl.value;
+                const sM = toMinutes(start);
+                const sessions = getSessions(date);
+                const sess = sessions.find(s => sM >= toMinutes(s.start) && sM < toMinutes(s.end));
+                
+                if (!sess) return;
+
+                endEl.innerHTML = '<option value="">Select end time</option>';
+                const durations = [30, 60, 90, 120];
+                durations.forEach(d => {
+                    const eM = sM + d;
+                    const t = fromMinutes(eM);
+                    if (eM <= toMinutes(sess.end)) {
+                        const overlap = doesOverlapExistingBooking(date, sM, eM);
+                        const option = document.createElement('option');
+                        option.value = t;
+                        option.textContent = `${formatTime12h(t)} (${d} min)${overlap ? ' (Overlap)' : ''}`;
+                        if (overlap) option.disabled = true;
+                        endEl.appendChild(option);
+                    }
+                });
+                endEl.disabled = false;
+                this.updateCost();
+            },
+
+            updateCost() {
+                const flat = document.getElementById('f-flat')?.value;
+                const name = document.getElementById('f-name')?.value;
+                const start = document.getElementById('f-start')?.value;
+                const end = document.getElementById('f-end')?.value;
+                
+                const f = { sport: this.activeSport, guest: this.isGuest, paddles: this.paddles, start, end };
+                const c = logic.calculateCost(f);
+
+                const ct = document.getElementById('cost-total');
+                if (ct) {
+                    ct.innerText = end ? `₹${c.total}` : '—';
+                    document.getElementById('cost-court').innerText = end ? `₹${c.court}` : '—';
+                    document.getElementById('cost-paddle').innerText = end ? `₹${c.paddles}` : '—';
+                    document.getElementById('dur-label').innerText = end ? `Duration: ${toMinutes(end) - toMinutes(start)} minutes` : '';
+                    document.getElementById('btn-submit').disabled = !(flat && name && start && end);
+                }
+            },
+
+            submitBooking() {
+                const flat = document.getElementById('f-flat').value;
+                const name = document.getElementById('f-name').value;
+                const date = document.getElementById('f-date').value;
+                const start = document.getElementById('f-start').value;
+                const end = document.getElementById('f-end').value;
+                const errEl = document.getElementById('validation-error');
+                
+                if (errEl) errEl.classList.add('hidden');
+
+                const showErr = (m) => {
+                    if (errEl) {
+                        errEl.textContent = m;
+                        errEl.classList.remove('hidden');
+                        showToast(m, 'warning');
+                    }
+                };
+
+                // V01. No past dates
+                if (new Date(date + 'T00:00:00') < new Date(new Date().toDateString())) {
+                   return showErr("Date cannot be in the past.");
+                }
+
+                // V05. Overlap check
+                const sMin = toMinutes(start);
+                const eMin = toMinutes(end);
+                if (doesOverlapExistingBooking(date, sMin, eMin)) {
+                    return showErr("This slot overlaps with an existing booking.");
+                }
+
+                // V06. 1-hour gap rule
+                const flatBookings = allBookings.filter(b => b.flat === flat && b.date === date && b.status !== 'Cancelled');
+                const gapViolation = flatBookings.some(b => {
+                    const bS = toMinutes(b.startTime24 || b.start);
+                    const bE = toMinutes(b.endTime24 || b.end);
+                    const gapBefore = sMin - bE;
+                    const gapAfter = bS - eMin;
+                    return (gapBefore > 0 && gapBefore < 60) || (gapAfter > 0 && gapAfter < 60);
+                });
+                if (gapViolation) {
+                    return showErr("Please leave at least 1 hour between bookings for the same flat.");
+                }
+
+                const costs = logic.calculateCost({ sport: this.activeSport, guest: this.isGuest, paddles: this.paddles, start, end });
+                const b = {
+                    id: `DA-2026-${(allBookings.length + 1).toString().padStart(3, '0')}`,
+                    flat,
+                    name,
+                    date,
+                    start, 
+                    end,
+                    startTime24: start,
+                    endTime24: end,
+                    startTimeDisplay: formatTime12h(start),
+                    endTimeDisplay: formatTime12h(end),
+                    sport: this.activeSport,
+                    guest: this.isGuest,
+                    paddles: this.paddles,
+                    total: costs.total,
+                    duration: toMinutes(end) - toMinutes(start),
+                    status: 'Pending Payment',
+                    createdAt: new Date()
+                };
+
+                allBookings.push(b);
+                bookingResult = b;
+                showToast(`Reserved ${b.id}!`);
+                this.render();
+            },
+
+            toggleAccordion(id) {
+                const items = document.querySelectorAll('.accordion-item');
+                items.forEach(item => {
+                    if (item.id === `sop-${id}`) {
+                        item.classList.toggle('active');
+                    } else {
+                        item.classList.remove('active');
+                    }
+                });
+            },
+
+            prefill(time, date) {
+                window.switchTab('book');
+                const dateEl = document.getElementById('f-date');
+                if (dateEl) {
+                    dateEl.value = date;
+                    this.updateTimeSlots();
+                    const startEl = document.getElementById('f-start');
+                    if (startEl) {
+                        startEl.value = time;
+                        this.updateEndSlots();
+                    }
+                }
+                showToast(`Slot set: ${formatTime12(time)}`);
+            },
+
+            getCountdown(b) {
+                const elapsed = (new Date() - b.createdAt) / 1000 / 60;
+                const rem = Math.max(0, 60 - Math.floor(elapsed));
+                const color = rem < 10 ? 'text-red-500' : rem < 30 ? 'text-warning' : 'text-slate-400';
+                return `<span class="${color}">Auto-cancels in ${rem}m</span>`;
+            },
+
+            views: {
+                book() {
+                    const isB = ui.activeSport === 'Badminton';
+                    const isP = ui.activeSport === 'Pickleball';
+                    return `
+                    <div class="max-w-xl mx-auto space-y-6 animate-enter">
+                        <div class="card p-0">
+                            <div class="court-texture bg-primary p-6">
+                                <h1 class="text-lg font-bold text-white font-display">Book a Court</h1>
+                            </div>
+                            <div class="p-6 md:p-8 space-y-6">
+                                <div class="space-y-5">
+                                    <div>
+                                        <label class="label-style">Flat Number</label>
+                                        <input type="text" id="f-flat" oninput="this.value = this.value.toUpperCase(); ui.updateCost();" class="input-box" placeholder="e.g. A-101">
+                                    </div>
+                                    <div>
+                                        <label class="label-style">Resident Name</label>
+                                        <input type="text" id="f-name" oninput="ui.updateCost()" class="input-box" placeholder="Your full name">
+                                    </div>
+                                    <div>
+                                        <label class="label-style">Sport</label>
+                                        <div class="sport-selector">
+                                            <div id="btn-pickleball" onclick="ui.setSport('Pickleball')" aria-pressed="${isP}" class="sport-card ${isP ? 'sport-card-selected' : ''}">
+                                                <span>Pickleball</span>
+                                            </div>
+                                            <div id="btn-badminton" onclick="ui.setSport('Badminton')" aria-pressed="${isB}" class="sport-card ${isB ? 'sport-card-selected' : ''}">
+                                                <span>Badminton</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                        <div>
+                                            <label class="label-style">Date</label>
+                                            <input type="date" id="f-date" onchange="ui.updateTimeSlots()" class="input-box">
+                                        </div>
+                                        <div>
+                                            <label class="label-style">Start Time</label>
+                                            <select id="f-start" onchange="ui.updateEndSlots()" class="input-box"></select>
+                                        </div>
+                                        <div class="relative">
+                                            <label class="label-style">End Time</label>
+                                            <select id="f-end" disabled onchange="ui.updateCost()" class="input-box"></select>
+                                            <span id="dur-label" class="text-[11px] text-slate-500 mt-1 font-medium absolute left-0 -bottom-5"></span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="pt-2">
+                                        <div class="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-900/50 rounded-lg min-h-[48px]">
+                                            <span class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Non-Ambrosia Guest?</span>
+                                            <div class="flex gap-2">
+                                                <button onclick="ui.setGuest(true)" id="g-yes" class="px-4 py-1.5 rounded transition-all ${ui.isGuest ? 'bg-primary text-white' : 'bg-transparent text-slate-400 border border-slate-200'} text-[10px] font-black uppercase">Yes</button>
+                                                <button onclick="ui.setGuest(false)" id="g-no" class="px-4 py-1.5 rounded transition-all ${!ui.isGuest ? 'bg-primary text-white' : 'bg-transparent text-slate-400 border border-slate-200'} text-[10px] font-black uppercase">No</button>
+                                            </div>
+                                        </div>
+                                        <p class="text-[10px] text-slate-400 font-medium mt-1.5 italic">Guest rate applies: ₹200/30 min</p>
+                                    </div>
+
+                                    <div id="paddle-section" class="${isP ? '' : 'hidden'} space-y-2">
+                                        <label class="label-style">Paddles for rent</label>
+                                        <div class="flex items-center gap-4">
+                                            <div class="flex items-center border-[1.5px] border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden h-[48px] bg-white dark:bg-slate-900">
+                                                <button onclick="ui.modPaddle(-1)" class="px-5 h-full bg-slate-50 dark:bg-slate-700 font-black">-</button>
+                                                <span id="p-count" class="px-6 font-bold">${ui.paddles}</span>
+                                                <button onclick="ui.modPaddle(1)" class="px-5 h-full bg-slate-50 dark:bg-slate-700 font-black">+</button>
+                                            </div>
+                                            <span class="text-[10px] text-slate-400 font-medium italic">₹25 per paddle · 1 ball included</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="cost-card">
+                                    <h4 class="text-[13px] font-bold font-display uppercase tracking-wider text-[#166534]">Estimated Cost</h4>
+                                    <div class="grid grid-cols-2 gap-y-2 text-sm font-medium">
+                                        <span class="text-slate-500">Court Fee:</span>
+                                        <span class="text-right text-slate-700 dark:text-slate-300" id="cost-court">—</span>
+                                        <span class="text-slate-500">Paddle Cost:</span>
+                                        <span class="text-right text-slate-700 dark:text-slate-300" id="cost-paddle">—</span>
+                                    </div>
+                                    <div class="pt-3 border-t border-dashed border-[#BBF7D0] flex justify-between items-center">
+                                        <span class="text-sm font-bold uppercase tracking-wider">Total:</span>
+                                        <span class="text-xl font-bold text-primary dark:text-accent" id="cost-total">—</span>
+                                    </div>
+                                </div>
+
+                                <div id="validation-error" class="text-error text-xs font-semibold hidden"></div>
+
+                                <button id="btn-submit" onclick="ui.submitBooking()" disabled class="btn-primary w-full">Reserve Court</button>
+                                
+                                <button onclick="window.switchTab('rules')" class="w-full text-[11px] font-bold text-slate-400 uppercase tracking-widest hover:text-primary transition-all">Read Rules & SOP</button>
+                            </div>
+                        </div>
+                    </div>`;
+                },
+
+                confirmation(b) {
+                    return `
+                    <div class="max-w-xl mx-auto space-y-6 animate-enter">
+                        <div class="bg-[#FFFBEB] border-l-4 border-warning px-6 py-7 rounded-lg shadow-sm space-y-4">
+                            <h3 class="text-lg font-bold font-display text-[#92400E] uppercase tracking-tight">⚠ PAYMENT REQUIRED — ACT NOW</h3>
+                            <p class="text-[17px] text-[#78350F] font-bold leading-tight">
+                                Pay <span class="text-[#166534] font-black">₹${b.total}</span> to the Court Manager via Google Pay or Cash <span class="italic underline">IMMEDIATELY</span>.
+                            </p>
+                            <p class="text-sm text-[#78350F]">
+                                Pay within <strong class="text-error">30 MINUTES</strong> else your slot may <strong class="text-error uppercase">be re-opened</strong> for other residents without prior notice.
+                            </p>
+                        </div>
+                        <div class="card space-y-5">
+                            <h4 class="font-bold text-primary dark:text-accent font-display uppercase text-sm border-b pb-2">Booking Summary</h4>
+                            <div class="grid grid-cols-2 gap-4 text-sm">
+                                <div><p class="text-[10px] text-slate-400 font-bold uppercase mb-1">Sport</p><p class="font-bold text-slate-800 dark:text-slate-200">${b.sport}</p></div>
+                                <div><p class="text-[10px] text-slate-400 font-bold uppercase mb-1">Date</p><p class="font-bold text-slate-800 dark:text-slate-200">${new Date(b.date).toDateString()}</p></div>
+                                <div><p class="text-[10px] text-slate-400 font-bold uppercase mb-1">Time</p><p class="font-bold text-slate-800 dark:text-slate-200">${formatTime12h(b.start)} – ${formatTime12h(b.end)}</p></div>
+                                <div><p class="text-[10px] text-slate-400 font-bold uppercase mb-1">Total Due</p><p class="font-bold text-success font-display text-lg">₹${b.total}</p></div>
+                            </div>
+                        </div>
+                        <button onclick="window.switchTab('book')" class="w-full btn-outline uppercase tracking-widest font-display">Done</button>
+                    </div>`;
+                },
+
+                myBookings() {
+                    const searchEl = document.getElementById('my-flat-search');
+                    const flat = searchEl ? searchEl.value.toUpperCase() : '';
+                    const list = allBookings.filter(b => b.flat === flat).sort((a,b) => new Date(b.date) - new Date(a.date));
+                    
+                    return `
+                    <div class="max-w-xl mx-auto space-y-8 animate-enter">
+                        <div class="card space-y-4">
+                            <label class="label-style">Find My Reservation</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="my-flat-search" value="${flat}" oninput="this.value = this.value.toUpperCase()" class="input-box flex-1" placeholder="Flat No. (e.g. A-101)">
+                                <button onclick="ui.render()" class="btn-primary px-8 text-xs uppercase tracking-widest">Search</button>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            ${!flat ? `<div class="text-center py-16 text-slate-400 font-medium italic">Enter your flat number above to search.</div>` : 
+                               list.length === 0 ? `<div class="text-center py-16 text-slate-400">No bookings found for "${flat}".</div>` : 
+                              list.map(b => this.card(b, false)).join('')}
+                        </div>
+                    </div>`;
+                },
+
+                card(b, isAdmin) {
+                    const statusStyles = {
+                        'Pending Payment': 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]',
+                        'Confirmed': 'bg-[#DCFCE7] text-[#166534] border-[#BBF7D0]',
+                        'Cancelled': 'bg-[#F1F5F9] text-[#475569] border-[#E2E8F0]'
+                    };
+                    const countdown = (isAdmin && b.status === 'Pending Payment') ? ui.getCountdown(b) : '';
+                    return `
+                    <div class="card p-0 shadow-md">
+                        <div class="p-5 space-y-4">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-slate-800 dark:text-white uppercase text-[15px] leading-tight mb-1">${b.sport}</h4>
+                                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">${new Date(b.date).toDateString()}</p>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide border ${statusStyles[b.status]}">${b.status}</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 text-xs">
+                                <div><p class="text-[10px] text-slate-400 uppercase font-bold mb-1">Time</p><p class="font-bold text-slate-600 dark:text-slate-300 transition-colors">${formatTime12h(b.start)} – ${formatTime12h(b.end)}</p></div>
+                                <div><p class="text-[10px] text-slate-400 uppercase font-bold mb-1">Charges</p><p class="font-bold text-slate-600 dark:text-slate-300 transition-colors">₹${b.total}</p></div>
+                                <div><p class="text-[10px] text-slate-400 uppercase font-bold mb-1">Duration</p><p class="font-bold text-slate-600 dark:text-slate-300 transition-colors">${b.duration} min</p></div>
+                                <div><p class="text-[10px] text-slate-400 uppercase font-bold mb-1">Resident</p><p class="font-bold text-slate-600 dark:text-slate-300 transition-colors">Flat ${b.flat}</p></div>
+                            </div>
+                            ${isAdmin ? `
+                            <div class="pt-4 flex justify-between items-center border-t border-slate-100 dark:border-slate-700">
+                                <div class="text-[11px] font-bold uppercase tracking-wider">${countdown}</div>
+                                <div class="flex gap-2">
+                                    ${b.status === 'Pending Payment' ? `<button onclick="admin.confirm('${b.id}')" class="px-4 py-2 bg-success text-white rounded-[6px] text-[10px] font-black uppercase hover:scale-[1.05] transition-all">Confirm</button>` : ''}
+                                    ${b.status !== 'Cancelled' ? `<button onclick="admin.cancel('${b.id}')" class="px-4 py-2 bg-error text-white rounded-[6px] text-[10px] font-black uppercase hover:scale-[1.05] transition-all">Cancel</button>` : `<button onclick="admin.reinstate('${b.id}')" class="px-4 py-2 bg-primary text-white rounded-[6px] text-[10px] font-black uppercase hover:scale-[1.05] transition-all">Reinstate</button>`}
+                                </div>
+                            </div>` : ''}
+                        </div>
+                        ${(!isAdmin && b.status === 'Pending Payment') ? `
+                        <div class="bg-[#FFFBEB] border-t border-[#FDE68A] p-3 text-[10px] font-bold text-[#92400E] uppercase text-center tracking-wider">
+                            Unpaid — Pay ₹${b.total} to Manager ASAP
+                        </div>` : ''}
+                    </div>`;
+                },
+
+                schedule() {
+                    const date = document.getElementById('s-date')?.value || new Date().toISOString().split('T')[0];
+                    const sessions = getSessions(date);
+                    return `
+                    <div class="max-w-xl mx-auto space-y-8 animate-enter">
+                        <div class="card p-4 flex items-center justify-between">
+                            <h3 class="text-sm font-bold text-primary uppercase">Court Status</h3>
+                            <input type="date" id="s-date" value="${date}" onchange="ui.render()" class="input-box py-1.5 text-xs">
+                        </div>
+                        <div class="space-y-8">
+                            ${sessions.map((sess, idx) => `
+                                <div class="space-y-4">
+                                    <h4 class="text-xs font-bold text-primary uppercase tracking-widest">Session ${idx+1} · ${formatTime12(sess.s)} – ${formatTime12(sess.e)}</h4>
+                                    <div class="flex flex-col gap-2.5">
+                                        ${this.renderTimeline(date, sess)}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>`;
+                },
+
+                renderTimeline(date, sess) {
+                    const sM = toMinutes(sess.start);
+                    const eM = toMinutes(sess.end);
+                    let res = '';
+                    for (let m = sM; m < eM; m += 30) {
+                        const t = fromMinutes(m);
+                        const b = allBookings.find(x => x.date === date && x.status !== 'Cancelled' && m >= toMinutes(x.startTime24 || x.start) && m < toMinutes(x.endTime24 || x.end));
+                        if (b) {
+                            if (toMinutes(b.startTime24 || b.start) === m) {
+                                const span = b.duration / 30;
+                                const style = b.status === 'Confirmed' ? 'bg-primary text-white' : 'bg-warning text-slate-800';
+                                res += `<div class="p-4 rounded-xl flex flex-col justify-center gap-1 ${style}" style="min-height: ${span * 54}px">
+                                    <p class="font-bold text-xs uppercase tracking-tight">Flat ${b.flat} · ${b.sport}</p>
+                                    <p class="text-[10px] font-bold uppercase opacity-80">${b.status}</p>
+                                </div>`;
+                                m += (span - 1) * 30;
+                            }
+                        } else {
+                            res += `<button onclick="ui.prefill('${t}', '${date}')" class="p-4 bg-white dark:bg-slate-900 border-[1.5px] border-slate-100 dark:border-slate-800 rounded-xl text-left hover:border-primary transition-all flex justify-between items-center group">
+                                <span class="text-xs font-bold text-slate-400 group-hover:text-primary transition-colors">${formatTime12h(t)}</span>
+                                <span class="text-[10px] font-black uppercase text-accent tracking-widest bg-primary px-3 py-1 rounded">Book</span>
+                            </button>`;
+                        }
+                    }
+                    return res;
+                },
+
+                login() {
+                    return `
+                    <div class="max-w-[360px] mx-auto card p-10 text-center animate-enter mt-12 shadow-xl space-y-8">
+                        <div class="space-y-2">
+                            <h2 class="text-xl font-bold font-display uppercase text-primary italic">Admin Access</h2>
+                            <p class="text-[13px] text-slate-500 font-medium tracking-tight">Enter your 4-digit PIN to continue</p>
+                        </div>
+                        <div class="space-y-4">
+                            <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="4" class="input-box text-center text-2xl font-bold tracking-[0.5em]" placeholder="••••">
+                            <button onclick="handleAdminLogin()" class="w-full btn-primary h-[52px] text-base uppercase tracking-widest font-display">Enter Dashboard</button>
+                        </div>
+                        <p id="admin-error-msg" class="text-[13px] font-semibold text-error uppercase hidden">Incorrect PIN. Please try again.</p>
+                    </div>`;
+                },
+
+                admin() {
+                    const today = new Date().toISOString().split('T')[0];
+                    const stats = {
+                        p: allBookings.filter(b => b.status === 'Pending Payment').length,
+                        c: allBookings.filter(b => b.status === 'Confirmed').length,
+                        total_today: allBookings.filter(b => b.date === today && b.status !== 'Cancelled').length,
+                        r: allBookings.filter(b => b.date === today && b.status === 'Confirmed').reduce((s, x) => s + x.total, 0)
+                    };
+                    const filtered = allBookings.filter(b => {
+                        const mD = !admin.filters.date || b.date === admin.filters.date;
+                        const mF = !admin.filters.flat || b.flat.includes(admin.filters.flat.toUpperCase());
+                        return mD && mF;
+                    });
+                    const sFn = (a,b) => new Date(a.date) - new Date(b.date) || toMinutes(a.start) - toMinutes(b.start);
+                    const gps = {
+                        'Pending Payment': filtered.filter(b => b.status === 'Pending Payment').sort(sFn),
+                        'Confirmed': filtered.filter(b => b.status === 'Confirmed').sort(sFn),
+                        'Cancelled': filtered.filter(b => b.status === 'Cancelled').sort(sFn)
+                    };
+                    return `
+                    <div class="space-y-8 animate-enter">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
+                            <div>
+                                <h2 class="text-xl font-bold text-primary dark:text-accent font-display uppercase italic">Admin Dashboard</h2>
+                                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-1">Court Management System</p>
+                            </div>
+                            <button onclick="adminLogout()" class="self-start text-[10px] font-black text-error border border-error/30 px-6 py-2.5 rounded-full uppercase hover:shadow-lg transition-all">Sign Out</button>
+                        </div>
+
+                        <!-- STATS BAR -->
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div class="card p-4 border-b-4 border-pending">
+                                <p class="text-[24px] font-bold text-primary dark:text-accent font-display">${stats.p}</p>
+                                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Unpaid</p>
+                            </div>
+                            <div class="card p-4 border-b-4 border-success">
+                                <p class="text-[24px] font-bold text-primary dark:text-accent font-display">${stats.c}</p>
+                                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Active</p>
+                            </div>
+                             <div class="card p-4 border-b-4 border-slate-200">
+                                <p class="text-[24px] font-bold text-primary dark:text-accent font-display">${stats.total_today}</p>
+                                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Today's Total</p>
+                            </div>
+                            <div class="card p-4 border-b-4 border-success">
+                                <p class="text-[24px] font-bold text-[#15803D] font-display">₹${stats.r}</p>
+                                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Today's Revenue</p>
+                            </div>
+                        </div>
+
+                        <div class="card p-6 space-y-4">
+                            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Filters</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div><label class="label-style">Date</label><input type="date" value="${admin.filters.date}" onchange="admin.updateFilter('date', this.value)" class="input-box"></div>
+                                <div><label class="label-style">Flat No.</label><input type="text" value="${admin.filters.flat}" oninput="admin.updateFilter('flat', this.value)" class="input-box" placeholder="A-101"></div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-12">
+                            ${this.renderAdminGroup('PENDING PAYMENT', gps['Pending Payment'], 'warning')}
+                            ${this.renderAdminGroup('CONFIRMED', gps['Confirmed'], 'success')}
+                            ${this.renderAdminGroup('CANCELLED', gps['Cancelled'], 'slate-500')}
+                        </div>
+                    </div>`;
+                },
+
+                renderAdminGroup(title, list, colorClass) {
+                    return `
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <h3 class="text-xs font-black uppercase text-${colorClass} tracking-widest">${title} · ${list.length}</h3>
+                            <div class="h-[1.5px] flex-1 bg-slate-200 dark:bg-slate-700"></div>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            ${list.length === 0 ? `<div class="col-span-full py-16 text-center text-slate-400 italic text-sm font-medium">No records found.</div>` : 
+                              list.map(b => this.card(b, true)).join('')}
+                        </div>
+                    </div>`;
+                },
+
+                rules() {
+                    const sections = [
+                        { title: "1. COURT OPERATING HOURS", id: "hours", defaultOpen: true, content: `
+                            <p class="font-bold mb-1">Weekdays (Monday – Friday)</p>
+                            <p class="mb-3">Morning session: 7:00 AM – 9:00 AM<br>Evening session: 6:00 PM – 10:00 PM</p>
+                            <p class="font-bold mb-1">Weekends & Bank Holidays (Saturday, Sunday)</p>
+                            <p class="mb-3">Morning session: 7:00 AM – 1:00 PM<br>Evening session: 5:00 PM – 11:00 PM</p>
+                            <p class="italic">The court operates only in the presence of the Court Manager.</p>` },
+                        { title: "2. CHARGES", id: "charges", content: `
+                            <p class="font-bold mb-1">Court usage fee:</p>
+                            <ul class="space-y-1 mb-4 border-l-2 border-slate-200 pl-4">
+                                <li>₹100 per 30-minute slot (Ambrosia residents)</li>
+                                <li>₹200 per 30-minute slot (Non-Ambrosia guest rate)</li>
+                            </ul>
+                            <p class="font-bold mb-1">Paddle rental (Pickleball only):</p>
+                            <ul class="space-y-1 mb-4 border-l-2 border-slate-200 pl-4">
+                                <li>₹25 per paddle · 1 ball included per booking</li>
+                            </ul>
+                            <p class="text-error font-medium">All fees are non-refundable and non-transferable.</p>` },
+                        { title: "3. BOOKING PROCEDURE", id: "booking", content: `
+                            <ul class="space-y-3 border-l-2 border-slate-200 pl-4">
+                                <li>Bookings allotted strictly on a first-come, first-served basis.</li>
+                                <li>A booking is RESERVED upon submission through this app.</li>
+                                <li>A booking is CONFIRMED only upon receipt of full payment by the Court Manager.</li>
+                                <li>Payment accepted via:
+                                    <div class="mt-1 ml-4 opacity-80">– Google Pay (preferred)<br>– Cash (directly to Court Manager)</div>
+                                </li>
+                                <li>All bookings are non-refundable and non-transferable.</li>
+                            </ul>` },
+                        { title: "4. PAYMENT POLICY", id: "payment", content: `
+                            <ul class="space-y-3 border-l-2 border-slate-200 pl-4">
+                                <li>Residents must pay within 30 minutes of booking.</li>
+                                <li>If payment is not received within 30 minutes, the slot may be re-opened for other residents without prior notice.</li>
+                                <li>The Court Manager's decision on payment confirmation is final and binding.</li>
+                            </ul>` },
+                        { title: "5. DRESS CODE & EQUIPMENT", id: "dress", content: `
+                            <ul class="space-y-3 border-l-2 border-slate-200 pl-4">
+                                <li>Non-marking sports footwear is MANDATORY. Failure to comply may result in denied court access.</li>
+                                <li>Studded, spiked, or inappropriate footwear is STRICTLY PROHIBITED — causes permanent damage to the court surface.</li>
+                                <li>Badminton: residents must bring own rackets and shuttlecocks.</li>
+                                <li>Pickleball: paddles available for rent (see Charges).</li>
+                                <li>The net is multi-purpose and adjustable for both sports.</li>
+                            </ul>` },
+                        { title: "6. COURT USAGE GUIDELINES", id: "usage", content: `
+                            <ul class="space-y-3 border-l-2 border-slate-200 pl-4">
+                                <li>Vacate the court immediately upon slot completion.</li>
+                                <li>No extensions if another booking follows immediately.</li>
+                                <li>Coaching or training requires prior written approval from Management.</li>
+                                <li>Users are responsible for keeping the court area clean after use.</li>
+                            </ul>` },
+                        { title: "7. CODE OF CONDUCT", id: "conduct", content: `
+                            <ul class="space-y-3 border-l-2 border-slate-200 pl-4">
+                                <li>Maintain discipline, decorum, and sportsmanship.</li>
+                                <li>Loud, disruptive, or abusive behaviour will not be tolerated.</li>
+                                <li>Disputes must be resolved amicably. Court Manager's decision is final.</li>
+                                <li>Respect for fellow residents and court staff is expected at all times.</li>
+                            </ul>` },
+                        { title: "8. PROHIBITED ACTIVITIES", id: "prohibited", content: `
+                            <p class="font-bold mb-2">The following are strictly prohibited:</p>
+                            <ul class="space-y-1 border-l-2 border-slate-200 pl-4">
+                                <li>Consumption of food inside the court area</li>
+                                <li>Smoking of any kind</li>
+                                <li>Consumption of alcohol</li>
+                                <li>Entry of pets into the playing area</li>
+                                <li>Entry of unauthorised individuals</li>
+                                <li>Use of court outside operating hours</li>
+                            </ul>` },
+                        { title: "9. SAFETY & SUPERVISION", id: "safety", content: `
+                            <ul class="space-y-3 border-l-2 border-slate-200 pl-4">
+                                <li>Children below 5 years must be under adult supervision at all times within the court area.</li>
+                                <li>Users must exercise caution and follow safe playing practices at all times.</li>
+                                <li>The Society and Management shall not be liable for any injuries sustained during play.</li>
+                                <li>For emergencies, contact the Court Manager immediately.</li>
+                            </ul>` },
+                        { title: "10. DAMAGE & LIABILITY", id: "damage", content: `
+                            <ul class="space-y-3 border-l-2 border-slate-200 pl-4">
+                                <li>Any damage to court surface, net, equipment, or surrounding infrastructure will be assessed by Management.</li>
+                                <li>Full cost of repair or replacement shall be recovered from the responsible resident.</li>
+                                <li>Management's decision on damage assessment is final.</li>
+                            </ul>` },
+                        { title: "11. GENERAL CONDITIONS", id: "conditions", content: `
+                            <ul class="space-y-3 border-l-2 border-slate-200 pl-4">
+                                <li>All users must comply with Court Manager instructions.</li>
+                                <li>Court Manager may ask any user to vacate for non-compliance.</li>
+                                <li>All decisions of the Court Manager and Managing Committee are final and binding on all participants.</li>
+                            </ul>` },
+                        { title: "12. CHANGES TO RULES", id: "changes", content: `
+                            <p class="mb-3">These rules and charges are subject to change at any time as decided by the Management of Dosti Ambrosia.</p>
+                            <p class="mb-3">Residents will be notified of updates through official Society communication channels.</p>
+                            <p>The version displayed in this app reflects the most current guidelines approved by Management.</p>
+                            <p class="mt-4 font-bold text-slate-400">Last updated: April 2026</p>` }
+                    ];
+
+                    return `
+                    <div class="max-w-[720px] mx-auto my-6 animate-enter">
+                        <div class="card p-0">
+                            <header class="court-texture bg-primary p-6 px-7">
+                                <h2 class="text-[20px] font-black text-white font-display">Court Rules & Guidelines</h2>
+                                <p class="text-[13px] text-white/70 font-normal">Dosti Ambrosia · Last updated: April 2026</p>
+                            </header>
+                            <div class="flex flex-col">
+                                ${sections.map(s => `
+                                    <div class="accordion-item ${s.defaultOpen ? 'active' : ''}" id="sop-${s.id}">
+                                        <button class="accordion-header" onclick="ui.toggleAccordion('${s.id}')">
+                                            <span>${s.title}</span>
+                                            <svg class="chevron w-4 h-4 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                                        </button>
+                                        <div class="accordion-content leading-relaxed text-[14px] text-slate-600 dark:text-slate-300">
+                                            ${s.content}
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="m-6 mt-4 p-5 py-4 bg-slate-100 dark:bg-slate-900/50 rounded-[10px]">
+                                <p class="text-[13px] text-slate-500 dark:text-slate-400 leading-normal">
+                                    For queries, contact the Court Manager directly via the designated mobile number communicated separately. 
+                                    All decisions by the Court Manager and Managing Committee are final and binding.
+                                </p>
+                            </div>
+                        </div>
+                        <button onclick="window.switchTab('book')" class="w-full btn-outline mt-6 uppercase tracking-widest text-xs font-black">Back to Booking</button>
+                    </div>`;
+                }
+            }
+        };
+
+        // ═══════════════════════════════════════════
+        // TAB SWITCHING — COMPLETE REWRITE v4.3
+        // ═══════════════════════════════════════════
+
+        (function() {
+
+          var TAB_IDS = ['book', 'mybookings', 'schedule', 'admin', 'rules'];
+
+          function switchTab(targetPanel) {
+            window.currentTab = targetPanel;
+            TAB_IDS.forEach(function(id) {
+
+              var btn   = document.getElementById('tab-btn-' + id);
+              var panel = document.getElementById('panel-' + id);
+
+              if (!panel) return;
+              if (btn) {
+                  if (id === targetPanel) {
+                    // ACTIVATE
+                    btn.classList.add('tab-active');
+                    btn.setAttribute('aria-selected', 'true');
+                  } else {
+                    // DEACTIVATE
+                    btn.classList.remove('tab-active');
+                    btn.setAttribute('aria-selected', 'false');
+                  }
+              }
+              
+              if (id === targetPanel) {
+                  panel.classList.remove('tab-panel-hidden');
+              } else {
+                  panel.classList.add('tab-panel-hidden');
+              }
+            });
+
+            // Special: if switching to admin and not logged in,
+            // show PIN screen, hide dashboard
+            if (targetPanel === 'admin') {
+              var pinScreen   = document.getElementById('admin-pin-screen');
+              var adminDash   = document.getElementById('admin-dashboard');
+              var isLoggedIn  = window.adminLoggedIn || false;
+
+              if (pinScreen && adminDash) {
+                if (isLoggedIn) {
+                  pinScreen.style.display = 'none';
+                  adminDash.style.display = 'block';
+                } else {
+                  pinScreen.style.display = 'block';
+                  adminDash.style.display = 'none';
+                }
+              }
+            }
+
+            // Scroll to top of content on tab switch
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+
+          function initTabs() {
+            TAB_IDS.forEach(function(id) {
+              var btn = document.getElementById('tab-btn-' + id);
+              if (!btn) return;
+              btn.addEventListener('click', function() {
+                switchTab(id);
+              });
+            });
+          }
+
+          // Expose switchTab globally so other parts of the app
+          // can call it (e.g. "Book This Slot" in schedule)
+          window.switchTab = switchTab;
+
+          // Initialise on DOM ready
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                initTabs();
+                ui.render();
+            });
+          } else {
+            initTabs();
+            ui.render();
+          }
+
+        })();
+
+        // ═══ END TAB SWITCHING JS ═══
+
+        const admin = {
+            filters: { date: '', flat: '' },
+            updateFilter(key, val) { this.filters[key] = val; ui.render(); },
+            confirm(id) {
+                const b = allBookings.find(x => x.id === id);
+                if (b) { b.status = 'Confirmed'; ui.render(); showToast(`Booking ${id} confirmed!`); }
+            },
+            cancel(id) {
+                const b = allBookings.find(x => x.id === id);
+                if (b) {
+                    b.status = 'Cancelled';
+                    ui.render();
+                    showToast(`Booking ${id} cancelled.`, 'error');
+                }
+            },
+            reinstate(id) {
+                const b = allBookings.find(x => x.id === id);
+                if (b) { b.status = 'Pending Payment'; b.createdAt = new Date(); ui.render(); showToast(`Reinstated ${id}`); }
+            }
+        };
+
+        window.adminLoggedIn = false;
+
+        function adminLogout() {
+            window.adminLoggedIn = false;
+            var pinScreen  = document.getElementById('admin-pin-screen');
+            var adminDash  = document.getElementById('admin-dashboard');
+            var pinInput   = document.getElementById('admin-pin-input');
+            if (pinScreen)  pinScreen.style.display  = 'block';
+            if (adminDash)  adminDash.style.display  = 'none';
+            if (pinInput)   pinInput.value = '';
+            showToast("Signed out.");
+        }
+
+        function handleAdminLogin() {
+            var pin = document.getElementById('admin-pin-input').value;
+            if (pin === '9876') {
+                window.adminLoggedIn = true;
+                document.getElementById('admin-pin-screen').style.display = 'none';
+                document.getElementById('admin-dashboard').style.display  = 'block';
+                document.getElementById('admin-error-msg').style.display  = 'none';
+                ui.render(); // Ensure dashboard is populated
+                showToast("Signed in.");
+            } else {
+                document.getElementById('admin-error-msg').style.display  = 'block';
+                document.getElementById('admin-pin-input').value = '';
+            }
+        }
+
+        function runAutoCancelCheck() {
+            const now = new Date();
+            let changed = false;
+            bookings.forEach(b => {
+                if (b.status === 'Pending Payment') {
+                    const diff = (now - b.createdAt) / 1000 / 60;
+                    if (diff >= 60) {
+                        b.status = 'Cancelled';
+                        changed = true;
+                        showToast(`Slot ${b.id} timeout.`, 'warning');
+                    }
+                }
+            });
+            if (changed || (window.adminLoggedIn && window.currentTab === 'admin')) ui.render();
+        }
+
+        (function() {
+            setInterval(runAutoCancelCheck, 60000);
+            setInterval(() => { if (window.adminLoggedIn && window.currentTab === 'admin') ui.render(); }, 10000);
+        })();
+    </script>
+</body>
+</html>
